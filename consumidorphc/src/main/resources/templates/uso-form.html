@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: head"></head>
+<body class="bg-light">
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">Fases da Pedagogia Histórico-Crítica</h2>
+
+    <div class="mb-3 text-end" sec:authorize="hasRole('MODERADOR')">
+        <a th:href="@{/uso/fases/nova}" class="btn btn-primary">➕ Nova Fase</a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3" th:each="f : ${fases}">
+            <div class="card h-100 shadow-sm border-start border-primary border-4">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold" th:text="${f.nome}"></h5>
+                    <p class="card-text text-muted" th:text="${f.descricao}"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center mt-4">
+        <a th:href="@{/uso/novo}" class="btn btn-success btn-lg shadow">
+            🔗 Vincular Ferramentas de IA
+        </a>
+    </div>
+</div>
+<footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>

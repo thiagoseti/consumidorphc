@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/header :: head"></head>
+
+<body>
+<div th:if="${param.sucesso}" class="alert alert-info alert-dismissible fade show" role="alert">
+    <strong>Enviado!</strong> Seu vínculo foi cadastrado e está aguardando a aprovação do moderador.
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+<div th:replace="fragments/header :: header"></div>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4 text-center">
+        Usos Pedagógicos das Ferramentas de IA na PHC
+    </h2>
+
+    <!-- Botões -->
+    <div class="d-flex justify-content-between mb-3">
+        <a th:href="@{/uso/novo}" class="btn btn-primary">
+            ➕ Vincular Nova Ferramenta
+        </a>
+
+        <a th:href="@{/uso/fases}" class="btn btn-secondary">
+            📚 Voltar para Fases da PHC
+        </a>
+    </div>
+
+    <div class="card shadow p-3">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+            <tr>
+                <th>Ferramenta</th>
+                <th>Conceito</th>
+                <th>Fase da PHC</th>
+                <th>Explicação Pedagógica</th>
+                <th>Exemplo de Aplicação</th>
+                <th class="text-center">Ações</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="uso : ${usos}">
+
+                <td th:text="${uso.nomeFerramenta}"></td>
+
+                <td th:text="${uso.conceitoIA}"></td>
+
+                <td>
+                    <span class="badge bg-info text-dark"
+                          th:text="${uso.fase.nome}">
+                    </span>
+                </td>
+
+                <td th:text="${uso.explicacaoPedagogica}"></td>
+
+                <td th:text="${uso.exemploAplicacao}"></td>
+
+                <td class="text-center">
+
+                    <a th:href="@{/uso/editar/{id}(id=${uso.ferramentaId})}"
+                       class="btn btn-sm btn-warning me-1">
+                        ✏️ Editar
+                    </a>
+
+                    <a th:href="@{/uso/excluir/{id}(id=${uso.id})}"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Deseja excluir este vínculo pedagógico?')">
+                        🗑️ Excluir
+                    </a>
+
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(usos)}">
+                <td colspan="6" class="text-center text-muted">
+                    Nenhum uso pedagógico cadastrado.
+                </td>
+            </tr>
+
+            </tbody>
+
+        </table>
+
+        <!-- Paginação -->
+
+        <div class="d-flex justify-content-center align-items-center mt-4">
+
+            <a th:if="${paginaAtual > 0}"
+               th:href="@{/uso/listar(page=${paginaAtual - 1})}"
+               class="btn btn-outline-primary me-2">
+                ← Anterior
+            </a>
+
+            <span class="me-2"
+                  th:text="'Página ' + (${paginaAtual} + 1) + ' de ' + ${totalPaginas}">
+            </span>
+
+            <a th:if="${paginaAtual + 1 < totalPaginas}"
+               th:href="@{/uso/listar(page=${paginaAtual + 1})}"
+               class="btn btn-outline-primary">
+                Próxima →
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<th:block th:replace="fragments/footer :: footer"></th:block>
+
+</body>
+</html>
